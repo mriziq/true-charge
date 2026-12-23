@@ -4,8 +4,46 @@ import AppKit
 struct PreferencesView: View {
     @ObservedObject var preferences: Preferences
 
+    private var appName: String {
+        Bundle.main.object(forInfoDictionaryKey: "CFBundleDisplayName") as? String
+            ?? Bundle.main.object(forInfoDictionaryKey: "CFBundleName") as? String
+            ?? "True Charge"
+    }
+
+    private var appVersion: String {
+        Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String
+            ?? Bundle.main.object(forInfoDictionaryKey: "CFBundleVersion") as? String
+            ?? ""
+    }
+
+    private var appIcon: NSImage {
+        NSImage(named: NSImage.applicationIconName)
+            ?? NSApp.applicationIconImage
+            ?? NSImage()
+    }
+
     var body: some View {
         VStack(alignment: .leading, spacing: 14) {
+            HStack(alignment: .center, spacing: 12) {
+                Image(nsImage: appIcon)
+                    .resizable()
+                    .interpolation(.high)
+                    .frame(width: 56, height: 56)
+                    .accessibilityHidden(true)
+
+                VStack(alignment: .leading, spacing: 3) {
+                    Text(appName)
+                        .font(.title2.weight(.semibold))
+                    Text(appVersion.isEmpty ? "Version unavailable" : "Version \(appVersion)")
+                        .font(.subheadline)
+                        .foregroundStyle(.secondary)
+                }
+
+                Spacer(minLength: 0)
+            }
+
+            Divider()
+
             Text("Display Mode")
                 .font(.headline)
 
@@ -29,9 +67,21 @@ struct PreferencesView: View {
                     .foregroundStyle(.red)
                     .fixedSize(horizontal: false, vertical: true)
             }
+
+            Divider()
+
+            Link(destination: URL(string: "https://mriziq.com")!) {
+                HStack(spacing: 4) {
+                    Text("Learn about the developer")
+                    Image(systemName: "arrow.up.right.square")
+                        .font(.caption)
+                }
+            }
+            .font(.callout)
+            .accessibilityLabel("Learn about the developer at mriziq.com")
         }
         .padding(20)
-        .frame(width: 340, alignment: .leading)
+        .frame(width: 360, alignment: .leading)
     }
 }
 

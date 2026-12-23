@@ -107,7 +107,7 @@ To package a distributable DMG locally:
 
 ```bash
 ./scripts/build-dmg.sh
-# → dist/TrueCharge-1.1.0.dmg
+# → dist/TrueCharge-1.1.1.dmg
 ```
 
 The Xcode project itself is ad-hoc signed (`CODE_SIGN_IDENTITY = "-"`) so it builds and runs without a developer account. The DMG script automatically re-signs the app with a **Developer ID Application** identity if one is present in the keychain, with the hardened runtime and a secure timestamp.
