@@ -1,0 +1,432 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 56;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		C00000000000000000000001 /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = B00000000000000000000001 /* AppDelegate.swift */; };
+		C00000000000000000000002 /* BatterySnapshot.swift in Sources */ = {isa = PBXBuildFile; fileRef = B00000000000000000000002 /* BatterySnapshot.swift */; };
+		C00000000000000000000003 /* BatteryProvider.swift in Sources */ = {isa = PBXBuildFile; fileRef = B00000000000000000000003 /* BatteryProvider.swift */; };
+		C00000000000000000000004 /* IOKitBatteryProvider.swift in Sources */ = {isa = PBXBuildFile; fileRef = B00000000000000000000004 /* IOKitBatteryProvider.swift */; };
+		C00000000000000000000005 /* BatteryCalculator.swift in Sources */ = {isa = PBXBuildFile; fileRef = B00000000000000000000005 /* BatteryCalculator.swift */; };
+		C00000000000000000000006 /* BatteryMonitor.swift in Sources */ = {isa = PBXBuildFile; fileRef = B00000000000000000000006 /* BatteryMonitor.swift */; };
+		C00000000000000000000007 /* StatusItemController.swift in Sources */ = {isa = PBXBuildFile; fileRef = B00000000000000000000007 /* StatusItemController.swift */; };
+		C00000000000000000000008 /* BatteryIconRenderer.swift in Sources */ = {isa = PBXBuildFile; fileRef = B00000000000000000000008 /* BatteryIconRenderer.swift */; };
+		C00000000000000000000009 /* BatteryMenuController.swift in Sources */ = {isa = PBXBuildFile; fileRef = B00000000000000000000009 /* BatteryMenuController.swift */; };
+		C0000000000000000000000A /* Preferences.swift in Sources */ = {isa = PBXBuildFile; fileRef = B0000000000000000000000A /* Preferences.swift */; };
+		C0000000000000000000000B /* PreferencesView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B0000000000000000000000B /* PreferencesView.swift */; };
+		C0000000000000000000000C /* BatteryPresentation.swift in Sources */ = {isa = PBXBuildFile; fileRef = B0000000000000000000000C /* BatteryPresentation.swift */; };
+		C00000000000000000000011 /* BatteryCalculatorTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = B00000000000000000000011 /* BatteryCalculatorTests.swift */; };
+		C00000000000000000000012 /* BatteryProviderTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = B00000000000000000000012 /* BatteryProviderTests.swift */; };
+		C00000000000000000000013 /* BatteryPresentationTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = B00000000000000000000013 /* BatteryPresentationTests.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		E00000000000000000000001 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = A00000000000000000000001 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = A00000000000000000000010;
+			remoteInfo = TrueCharge;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXFileReference section */
+		B00000000000000000000001 /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
+		B00000000000000000000002 /* BatterySnapshot.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BatterySnapshot.swift; sourceTree = "<group>"; };
+		B00000000000000000000003 /* BatteryProvider.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BatteryProvider.swift; sourceTree = "<group>"; };
+		B00000000000000000000004 /* IOKitBatteryProvider.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = IOKitBatteryProvider.swift; sourceTree = "<group>"; };
+		B00000000000000000000005 /* BatteryCalculator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BatteryCalculator.swift; sourceTree = "<group>"; };
+		B00000000000000000000006 /* BatteryMonitor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BatteryMonitor.swift; sourceTree = "<group>"; };
+		B00000000000000000000007 /* StatusItemController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StatusItemController.swift; sourceTree = "<group>"; };
+		B00000000000000000000008 /* BatteryIconRenderer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BatteryIconRenderer.swift; sourceTree = "<group>"; };
+		B00000000000000000000009 /* BatteryMenuController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BatteryMenuController.swift; sourceTree = "<group>"; };
+		B0000000000000000000000A /* Preferences.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Preferences.swift; sourceTree = "<group>"; };
+		B0000000000000000000000B /* PreferencesView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PreferencesView.swift; sourceTree = "<group>"; };
+		B0000000000000000000000C /* BatteryPresentation.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BatteryPresentation.swift; sourceTree = "<group>"; };
+		B0000000000000000000000D /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		B00000000000000000000010 /* TrueCharge.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = TrueCharge.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		B00000000000000000000011 /* BatteryCalculatorTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BatteryCalculatorTests.swift; sourceTree = "<group>"; };
+		B00000000000000000000012 /* BatteryProviderTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BatteryProviderTests.swift; sourceTree = "<group>"; };
+		B00000000000000000000013 /* BatteryPresentationTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BatteryPresentationTests.swift; sourceTree = "<group>"; };
+		B00000000000000000000020 /* TrueChargeTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = TrueChargeTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		A00000000000000000000013 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		A00000000000000000000023 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		A00000000000000000000002 = {
+			isa = PBXGroup;
+			children = (
+				A00000000000000000000004 /* TrueCharge */,
+				A00000000000000000000005 /* TrueChargeTests */,
+				A00000000000000000000003 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		A00000000000000000000003 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				B00000000000000000000010 /* TrueCharge.app */,
+				B00000000000000000000020 /* TrueChargeTests.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		A00000000000000000000004 /* TrueCharge */ = {
+			isa = PBXGroup;
+			children = (
+				B00000000000000000000001 /* AppDelegate.swift */,
+				B00000000000000000000002 /* BatterySnapshot.swift */,
+				B00000000000000000000003 /* BatteryProvider.swift */,
+				B00000000000000000000004 /* IOKitBatteryProvider.swift */,
+				B00000000000000000000005 /* BatteryCalculator.swift */,
+				B00000000000000000000006 /* BatteryMonitor.swift */,
+				B00000000000000000000007 /* StatusItemController.swift */,
+				B00000000000000000000008 /* BatteryIconRenderer.swift */,
+				B00000000000000000000009 /* BatteryMenuController.swift */,
+				B0000000000000000000000A /* Preferences.swift */,
+				B0000000000000000000000B /* PreferencesView.swift */,
+				B0000000000000000000000C /* BatteryPresentation.swift */,
+				B0000000000000000000000D /* Info.plist */,
+			);
+			path = TrueCharge;
+			sourceTree = "<group>";
+		};
+		A00000000000000000000005 /* TrueChargeTests */ = {
+			isa = PBXGroup;
+			children = (
+				B00000000000000000000011 /* BatteryCalculatorTests.swift */,
+				B00000000000000000000012 /* BatteryProviderTests.swift */,
+				B00000000000000000000013 /* BatteryPresentationTests.swift */,
+			);
+			path = TrueChargeTests;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		A00000000000000000000010 /* TrueCharge */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = A00000000000000000000040 /* Build configuration list for PBXNativeTarget "TrueCharge" */;
+			buildPhases = (
+				A00000000000000000000012 /* Sources */,
+				A00000000000000000000013 /* Frameworks */,
+				A00000000000000000000014 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = TrueCharge;
+			productName = TrueCharge;
+			productReference = B00000000000000000000010 /* TrueCharge.app */;
+			productType = "com.apple.product-type.application";
+		};
+		A00000000000000000000020 /* TrueChargeTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = A00000000000000000000050 /* Build configuration list for PBXNativeTarget "TrueChargeTests" */;
+			buildPhases = (
+				A00000000000000000000022 /* Sources */,
+				A00000000000000000000023 /* Frameworks */,
+				A00000000000000000000024 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				E00000000000000000000002 /* PBXTargetDependency */,
+			);
+			name = TrueChargeTests;
+			productName = TrueChargeTests;
+			productReference = B00000000000000000000020 /* TrueChargeTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		A00000000000000000000001 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastSwiftUpdateCheck = 1620;
+				LastUpgradeCheck = 1620;
+				TargetAttributes = {
+					A00000000000000000000010 = {
+						CreatedOnToolsVersion = 16.2;
+					};
+					A00000000000000000000020 = {
+						CreatedOnToolsVersion = 16.2;
+						TestTargetID = A00000000000000000000010;
+					};
+				};
+			};
+			buildConfigurationList = A00000000000000000000030 /* Build configuration list for PBXProject "TrueCharge" */;
+			compatibilityVersion = "Xcode 14.0";
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+			);
+			mainGroup = A00000000000000000000002;
+			productRefGroup = A00000000000000000000003 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				A00000000000000000000010 /* TrueCharge */,
+				A00000000000000000000020 /* TrueChargeTests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		A00000000000000000000014 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		A00000000000000000000024 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		A00000000000000000000012 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				C00000000000000000000001 /* AppDelegate.swift in Sources */,
+				C00000000000000000000002 /* BatterySnapshot.swift in Sources */,
+				C00000000000000000000003 /* BatteryProvider.swift in Sources */,
+				C00000000000000000000004 /* IOKitBatteryProvider.swift in Sources */,
+				C00000000000000000000005 /* BatteryCalculator.swift in Sources */,
+				C00000000000000000000006 /* BatteryMonitor.swift in Sources */,
+				C00000000000000000000007 /* StatusItemController.swift in Sources */,
+				C00000000000000000000008 /* BatteryIconRenderer.swift in Sources */,
+				C00000000000000000000009 /* BatteryMenuController.swift in Sources */,
+				C0000000000000000000000A /* Preferences.swift in Sources */,
+				C0000000000000000000000B /* PreferencesView.swift in Sources */,
+				C0000000000000000000000C /* BatteryPresentation.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		A00000000000000000000022 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				C00000000000000000000011 /* BatteryCalculatorTests.swift in Sources */,
+				C00000000000000000000012 /* BatteryProviderTests.swift in Sources */,
+				C00000000000000000000013 /* BatteryPresentationTests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		E00000000000000000000002 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = A00000000000000000000010 /* TrueCharge */;
+			targetProxy = E00000000000000000000001 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		A00000000000000000000031 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"DEBUG=1",
+					"$(inherited)",
+				);
+				MACOSX_DEPLOYMENT_TARGET = 13.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				ONLY_ACTIVE_ARCH = YES;
+				SDKROOT = macosx;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		A00000000000000000000032 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_NO_COMMON_BLOCKS = YES;
+				MACOSX_DEPLOYMENT_TARGET = 13.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				SDKROOT = macosx;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+		A00000000000000000000041 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_IDENTITY = "-";
+				CODE_SIGN_STYLE = Manual;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = "";
+				ENABLE_APP_SANDBOX = NO;
+				ENABLE_HARDENED_RUNTIME = NO;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = TrueCharge/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				MARKETING_VERSION = 1.0.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.mriziq.TrueCharge;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = NO;
+			};
+			name = Debug;
+		};
+		A00000000000000000000042 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_IDENTITY = "-";
+				CODE_SIGN_STYLE = Manual;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = "";
+				ENABLE_APP_SANDBOX = NO;
+				ENABLE_HARDENED_RUNTIME = NO;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = TrueCharge/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				MARKETING_VERSION = 1.0.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.mriziq.TrueCharge;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = NO;
+			};
+			name = Release;
+		};
+		A00000000000000000000051 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_IDENTITY = "-";
+				CODE_SIGN_STYLE = Manual;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = "";
+				ENABLE_APP_SANDBOX = NO;
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+					"@loader_path/../Frameworks",
+				);
+				MARKETING_VERSION = 1.0.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.mriziq.TrueChargeTests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/TrueCharge.app/Contents/MacOS/TrueCharge";
+			};
+			name = Debug;
+		};
+		A00000000000000000000052 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_IDENTITY = "-";
+				CODE_SIGN_STYLE = Manual;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = "";
+				ENABLE_APP_SANDBOX = NO;
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+					"@loader_path/../Frameworks",
+				);
+				MARKETING_VERSION = 1.0.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.mriziq.TrueChargeTests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/TrueCharge.app/Contents/MacOS/TrueCharge";
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		A00000000000000000000030 /* Build configuration list for PBXProject "TrueCharge" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				A00000000000000000000031 /* Debug */,
+				A00000000000000000000032 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		A00000000000000000000040 /* Build configuration list for PBXNativeTarget "TrueCharge" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				A00000000000000000000041 /* Debug */,
+				A00000000000000000000042 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		A00000000000000000000050 /* Build configuration list for PBXNativeTarget "TrueChargeTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				A00000000000000000000051 /* Debug */,
+				A00000000000000000000052 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = A00000000000000000000001 /* Project object */;
+}
