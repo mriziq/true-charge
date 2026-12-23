@@ -3,6 +3,10 @@
 [![Latest release](https://img.shields.io/github/v/release/mriziq/true-charge)](https://github.com/mriziq/true-charge/releases/latest)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
+<p align="center">
+  <img src="docs/screenshots/hero.png" alt="True Charge dropdown open in the macOS menu bar on a clean desktop" width="900">
+</p>
+
 True Charge is a lightweight, native macOS menu bar app that shows how much usable battery charge you actually have relative to your battery's **original design capacity**, accounting for degradation. It is a small AppKit utility with no Dock icon, no network access, no analytics, no third-party dependencies, and no privileged helpers.
 
 By default the menu bar shows **True Charge**, not the percentage macOS reports:
@@ -41,9 +45,22 @@ True Charge is a design-capacity-relative estimate. It is **not** a runtime pred
 
 Download the latest release from the [Releases page](https://github.com/mriziq/true-charge/releases/latest):
 
-1. Open `TrueCharge-1.0.0.dmg`.
+1. Open the downloaded `TrueCharge-<version>.dmg`.
 2. Drag **True Charge** into **Applications**.
-3. On first launch, macOS may warn that the app was not notarized because it is ad-hoc signed for local distribution. Right-click the app in Applications and choose **Open**, or allow it under **System Settings → Privacy & Security**.
+3. Launch **True Charge** from Applications.
+
+### If macOS says it cannot verify the app
+
+Release builds are signed with a Developer ID Application certificate and the hardened runtime when one is available on the build machine, and the build script supports notarization. If you are using a build that has not been notarized yet (or a local source build signed ad-hoc), macOS Gatekeeper will show a warning. You can get past it in either of these ways:
+
+- **Right-click → Open:** Right-click **True Charge** in Applications, choose **Open**, then confirm **Open** in the dialog. You only need to do this once.
+- **Remove the quarantine flag** (if you trust where you downloaded it):
+
+  ```bash
+  xattr -dr com.apple.quarantine "/Applications/True Charge.app"
+  ```
+
+Notarization is what removes the warning for all users without any manual step. See [Building and distributing](#building-and-distributing) for the maintainer commands.
 
 The app is built as a universal binary (`arm64` + `x86_64`) and requires macOS 13 or later.
 
@@ -90,10 +107,25 @@ To package a distributable DMG locally:
 
 ```bash
 ./scripts/build-dmg.sh
-# → dist/TrueCharge-1.0.0.dmg
+# → dist/TrueCharge-1.1.0.dmg
 ```
 
-The project is ad-hoc signed (`CODE_SIGN_IDENTITY = "-"`) so it builds and runs without a developer account. For wider distribution, sign with your own Developer ID and notarize the app.
+The Xcode project itself is ad-hoc signed (`CODE_SIGN_IDENTITY = "-"`) so it builds and runs without a developer account. The DMG script automatically re-signs the app with a **Developer ID Application** identity if one is present in the keychain, with the hardened runtime and a secure timestamp.
+
+### Building and distributing
+
+If you have a Developer ID Application certificate, `scripts/build-dmg.sh` signs the app and DMG automatically. To also notarize and staple them, store notary credentials once and pass the profile name:
+
+```bash
+xcrun notarytool store-credentials "true-charge" \
+  --apple-id "you@example.com" \
+  --team-id "YOURTEAMID" \
+  --password "app-specific-password"
+
+NOTARY_PROFILE=true-charge ./scripts/build-dmg.sh
+```
+
+Alternatively set `APPLE_ID`, `APP_SPECIFIC_PASSWORD`, and `APPLE_TEAM_ID` in the environment when running the script. The script notarizes and staples both the app and the DMG. Without credentials it still produces a Developer ID-signed (or ad-hoc, if no identity exists) DMG and prints the notarization instructions.
 
 ## Telemetry notes
 
@@ -176,6 +208,8 @@ xcodebuild -project TrueCharge.xcodeproj -scheme TrueCharge -configuration Debug
 **Verified during development on the target Mac:**
 
 - Release app builds and launches as a standalone `.app` on macOS 26.3.1 (Apple Silicon), with no Dock icon.
+- App icon is bundled in `AppIcon.icns` and wired through `CFBundleIconFile`.
+- The README hero screenshot was captured from the running release app with its dropdown open on a clean desktop.
 - Real hardware telemetry reads correctly (design capacity, raw max/current capacity, system percentage, cycle count, temperature, condition, Low Power Mode, charging state).
 - Menu bar item, dropdown, Battery Settings action, Preferences window, display-mode switching, icon-only mode, Quit action, and preference persistence across relaunch were exercised.
 - 42 unit tests pass, including the live IOKit provider check on the development Mac.
@@ -188,7 +222,7 @@ xcodebuild -project TrueCharge.xcodeproj -scheme TrueCharge -configuration Debug
 - Launch-at-login registration/unregistration was verified through the test host; a full logout/login cycle was not tested.
 - Above-design capacity was tested with fixtures only (no such battery was available).
 - A Mac without an internal battery was simulated with fixtures only.
-- The DMG is ad-hoc signed and not notarized; Gatekeeper will require a manual Open confirmation on first launch.
+- Notarization requires Apple notary credentials (`notarytool` keychain profile or App Store Connect API key). The build script supports it, but the released DMG may still be unnotarized if no credentials were supplied; Gatekeeper will then require a manual Open confirmation or removing the quarantine flag.
 
 ## License
 
