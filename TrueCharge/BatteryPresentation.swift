@@ -67,6 +67,18 @@ enum BatteryPresentation {
         return formatter.string(from: NSNumber(value: value)) ?? "\(value)"
     }
 
+    static func wattsText(_ rawValue: Double?, locale: Locale = .current) -> String {
+        guard let watts = rawValue, watts.isFinite, watts >= 0 else { return unavailable }
+        let fractionDigits = watts >= 1 ? 1 : 2
+        let formatter = decimalFormatter(
+            fractionDigits: fractionDigits,
+            minFractionDigits: fractionDigits,
+            locale: locale
+        )
+        let number = formatter.string(from: NSNumber(value: watts)) ?? "\(watts)"
+        return "\(number) W"
+    }
+
     static func temperatureText(_ celsius: Double?, locale: Locale = .current) -> String {
         guard let celsius, celsius.isFinite else { return unavailable }
         let formatter = decimalFormatter(fractionDigits: 1, locale: locale)

@@ -24,6 +24,7 @@
 		C00000000000000000000011 /* BatteryCalculatorTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = B00000000000000000000011 /* BatteryCalculatorTests.swift */; };
 		C00000000000000000000012 /* BatteryProviderTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = B00000000000000000000012 /* BatteryProviderTests.swift */; };
 		C00000000000000000000013 /* BatteryPresentationTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = B00000000000000000000013 /* BatteryPresentationTests.swift */; };
+		C00000000000000000000014 /* PowerUsageTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = B00000000000000000000014 /* PowerUsageTests.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -56,6 +57,7 @@
 		B00000000000000000000011 /* BatteryCalculatorTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BatteryCalculatorTests.swift; sourceTree = "<group>"; };
 		B00000000000000000000012 /* BatteryProviderTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BatteryProviderTests.swift; sourceTree = "<group>"; };
 		B00000000000000000000013 /* BatteryPresentationTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BatteryPresentationTests.swift; sourceTree = "<group>"; };
+		B00000000000000000000014 /* PowerUsageTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PowerUsageTests.swift; sourceTree = "<group>"; };
 		B00000000000000000000020 /* TrueChargeTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = TrueChargeTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
@@ -123,6 +125,7 @@
 				B00000000000000000000011 /* BatteryCalculatorTests.swift */,
 				B00000000000000000000012 /* BatteryProviderTests.swift */,
 				B00000000000000000000013 /* BatteryPresentationTests.swift */,
+				B00000000000000000000014 /* PowerUsageTests.swift */,
 			);
 			path = TrueChargeTests;
 			sourceTree = "<group>";
@@ -249,6 +252,7 @@
 				C00000000000000000000011 /* BatteryCalculatorTests.swift in Sources */,
 				C00000000000000000000012 /* BatteryProviderTests.swift in Sources */,
 				C00000000000000000000013 /* BatteryPresentationTests.swift in Sources */,
+				C00000000000000000000014 /* PowerUsageTests.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -329,7 +333,7 @@
 					"$(inherited)",
 					"@executable_path/../Frameworks",
 				);
-				MARKETING_VERSION = 1.2.1;
+				MARKETING_VERSION = 1.3.0;
 				PRODUCT_BUNDLE_IDENTIFIER = com.mriziq.TrueCharge;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SWIFT_EMIT_LOC_STRINGS = NO;
@@ -351,7 +355,7 @@
 					"$(inherited)",
 					"@executable_path/../Frameworks",
 				);
-				MARKETING_VERSION = 1.2.1;
+				MARKETING_VERSION = 1.3.0;
 				PRODUCT_BUNDLE_IDENTIFIER = com.mriziq.TrueCharge;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SWIFT_EMIT_LOC_STRINGS = NO;
@@ -373,7 +377,7 @@
 					"@executable_path/../Frameworks",
 					"@loader_path/../Frameworks",
 				);
-				MARKETING_VERSION = 1.2.1;
+				MARKETING_VERSION = 1.3.0;
 				PRODUCT_BUNDLE_IDENTIFIER = com.mriziq.TrueChargeTests;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SWIFT_EMIT_LOC_STRINGS = NO;
@@ -396,7 +400,7 @@
 					"@executable_path/../Frameworks",
 					"@loader_path/../Frameworks",
 				);
-				MARKETING_VERSION = 1.2.1;
+				MARKETING_VERSION = 1.3.0;
 				PRODUCT_BUNDLE_IDENTIFIER = com.mriziq.TrueChargeTests;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SWIFT_EMIT_LOC_STRINGS = NO;

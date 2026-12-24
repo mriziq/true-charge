@@ -25,6 +25,10 @@ final class BatteryMenuController: NSObject, NSMenuDelegate {
     private let temperatureRow = MenuRowView(style: .pair)
     private let conditionRow = MenuRowView(style: .pair)
     private let staleRow = MenuRowView(style: .single)
+    private let powerHeaderRow = MenuRowView(style: .single)
+    private let powerRows = (0..<3).map { _ in MenuRowView(style: .pair, showsIcon: true) }
+    private var latestPowerUsage: [AppPowerUsage] = []
+    private var iconCache: [String: NSImage] = [:]
 
     private var capacityBarItem: NSMenuItem?
     private var staleItem: NSMenuItem?
@@ -42,6 +46,9 @@ final class BatteryMenuController: NSObject, NSMenuDelegate {
         self.onRefreshRequested = onRefreshRequested
         self.onOpenPreferences = onOpenPreferences
         super.init()
+        for row in powerRows {
+            row.onClick = { [weak self] in self?.openActivityMonitor() }
+        }
         buildMenu()
         updateContent()
     }
@@ -79,6 +86,13 @@ final class BatteryMenuController: NSObject, NSMenuDelegate {
         let staleItem = addViewItem(row: staleRow, height: 20)
         staleItem.isHidden = true
         self.staleItem = staleItem
+
+        menu.addItem(.separator())
+
+        _ = addViewItem(row: powerHeaderRow, height: 20)
+        for row in powerRows {
+            _ = addViewItem(row: row, height: 20)
+        }
 
         menu.addItem(.separator())
 
@@ -126,6 +140,11 @@ final class BatteryMenuController: NSObject, NSMenuDelegate {
 
     func apply(reading: BatteryReading?) {
         latestReading = reading
+        updateContent()
+    }
+
+    func apply(powerUsage: [AppPowerUsage]) {
+        latestPowerUsage = powerUsage
         updateContent()
     }
 
@@ -191,6 +210,35 @@ final class BatteryMenuController: NSObject, NSMenuDelegate {
         }
         staleItem?.isHidden = !isStale
         staleSeparator?.isHidden = !isStale
+
+        powerHeaderRow.configure(title: "Top Power Consumers", value: nil)
+        for (index, row) in powerRows.enumerated() {
+            if index < latestPowerUsage.count {
+                let app = latestPowerUsage[index]
+                row.configure(
+                    title: app.name,
+                    value: BatteryPresentation.wattsText(app.watts, locale: locale),
+                    icon: appIcon(for: app.iconPath)
+                )
+            } else {
+                row.configure(title: "—", value: nil, icon: nil)
+            }
+        }
+    }
+
+    private func appIcon(for path: String) -> NSImage {
+        if let cached = iconCache[path] { return cached }
+        let icon = NSWorkspace.shared.icon(forFile: path)
+        icon.size = NSSize(width: 16, height: 16)
+        iconCache[path] = icon
+        return icon
+    }
+
+    private func openActivityMonitor() {
+        menu.cancelTracking()
+        if let url = NSWorkspace.shared.urlForApplication(withBundleIdentifier: "com.apple.ActivityMonitor") {
+            NSWorkspace.shared.open(url)
+        }
     }
 
     // MARK: - Actions
@@ -254,12 +302,28 @@ final class MenuRowView: NSView {
     private let textHeight: CGFloat = 17
 
     private let style: Style
+    private let showsIcon: Bool
+    private let iconSize: CGFloat = 16
+    private let iconGap: CGFloat = 6
     private let titleField = NSTextField(labelWithString: "")
     private let valueField = NSTextField(labelWithString: "")
+    private let iconView = NSImageView()
+    private var hoverTrackingArea: NSTrackingArea?
+    private var isHovered = false {
+        didSet { updateHoverAppearance() }
+    }
+    var onClick: (() -> Void)?
 
-    init(style: Style) {
+    init(style: Style, showsIcon: Bool = false) {
         self.style = style
+        self.showsIcon = showsIcon
         super.init(frame: NSRect(x: 0, y: 0, width: Self.width, height: 22))
+
+        iconView.imageScaling = .scaleProportionallyDown
+        iconView.isHidden = !showsIcon
+        if showsIcon {
+            addSubview(iconView)
+        }
 
         let menuFont = NSFont.menuFont(ofSize: 0)
         let titleFont = style == .header ? NSFont.boldSystemFont(ofSize: menuFont.pointSize) : menuFont
@@ -303,20 +367,89 @@ final class MenuRowView: NSView {
 
     override func viewDidMoveToWindow() {
         super.viewDidMoveToWindow()
+        if onClick != nil {
+            window?.acceptsMouseMovedEvents = true
+        }
         layoutFields()
     }
 
-    func configure(title: String, value: String?) {
+    override func updateTrackingAreas() {
+        super.updateTrackingAreas()
+        if let hoverTrackingArea {
+            removeTrackingArea(hoverTrackingArea)
+            self.hoverTrackingArea = nil
+        }
+        guard onClick != nil else { return }
+        let area = NSTrackingArea(
+            rect: bounds,
+            options: [.mouseEnteredAndExited, .activeAlways, .inVisibleRect],
+            owner: self,
+            userInfo: nil
+        )
+        addTrackingArea(area)
+        hoverTrackingArea = area
+    }
+
+    override func mouseEntered(with event: NSEvent) {
+        if onClick != nil { isHovered = true }
+    }
+
+    override func mouseExited(with event: NSEvent) {
+        isHovered = false
+    }
+
+    override func draw(_ dirtyRect: NSRect) {
+        super.draw(dirtyRect)
+        guard isHovered, onClick != nil else { return }
+        NSColor.selectedContentBackgroundColor.setFill()
+        let highlightRect = bounds.insetBy(dx: 5, dy: 1)
+        NSBezierPath(roundedRect: highlightRect, xRadius: 6, yRadius: 6).fill()
+    }
+
+    private func updateHoverAppearance() {
+        let color: NSColor = (isHovered && onClick != nil) ? .selectedMenuItemTextColor : .labelColor
+        titleField.textColor = color
+        valueField.textColor = color
+        needsDisplay = true
+    }
+
+    func configure(title: String, value: String?, icon: NSImage? = nil) {
         titleField.stringValue = title
         valueField.stringValue = value ?? ""
+        if showsIcon {
+            iconView.image = icon
+            iconView.isHidden = (icon == nil)
+        }
         layoutFields()
         needsDisplay = true
+    }
+
+    override func acceptsFirstMouse(for event: NSEvent?) -> Bool { true }
+
+    override func mouseDown(with event: NSEvent) {
+        if let onClick {
+            onClick()
+        } else {
+            super.mouseDown(with: event)
+        }
+    }
+
+    override func resetCursorRects() {
+        super.resetCursorRects()
+        if onClick != nil {
+            addCursorRect(bounds, cursor: .pointingHand)
+        }
     }
 
     private func layoutFields() {
         let width = bounds.width > 0 ? bounds.width : Self.width
         let y = (bounds.height - textHeight) / 2
-        let available = width - horizontalInset * 2
+        let textInset = showsIcon ? horizontalInset + iconSize + iconGap : horizontalInset
+        let available = width - textInset - horizontalInset
+
+        if showsIcon {
+            iconView.frame = NSRect(x: horizontalInset, y: (bounds.height - iconSize) / 2, width: iconSize, height: iconSize)
+        }
 
         // NSTextField's cell adds a little horizontal padding beyond the intrinsic
         // text width; add slack so labels never ellipsize when their value fits.
@@ -324,10 +457,10 @@ final class MenuRowView: NSView {
         if style != .single {
             let valueWidth = min(ceil(valueField.intrinsicContentSize.width) + fieldSlack, available * 0.65)
             let titleWidth = min(ceil(titleField.intrinsicContentSize.width) + fieldSlack, max(0, available - valueWidth - 8))
-            titleField.frame = NSRect(x: horizontalInset, y: y, width: max(0, titleWidth), height: textHeight)
+            titleField.frame = NSRect(x: textInset, y: y, width: max(0, titleWidth), height: textHeight)
             valueField.frame = NSRect(x: width - horizontalInset - valueWidth, y: y, width: valueWidth, height: textHeight)
         } else {
-            titleField.frame = NSRect(x: horizontalInset, y: y, width: available, height: textHeight)
+            titleField.frame = NSRect(x: textInset, y: y, width: available, height: textHeight)
             valueField.frame = .zero
         }
     }

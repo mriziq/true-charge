@@ -37,6 +37,9 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
             statusItemController?.apply(reading: reading)
             menuController?.apply(reading: reading)
         }
+        monitor.onPowerUsage = { [weak menuController] apps in
+            menuController?.apply(powerUsage: apps)
+        }
 
         preferences.onChange = { [weak self, weak statusItemController, weak menuController] in
             statusItemController?.reapplyPreferences()
