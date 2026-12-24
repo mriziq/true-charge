@@ -12,7 +12,6 @@
       --ink: #111111;
       --muted: #66645c;
       --line: #d6d3c9;
-      --dark: #111111;
       --volt: #d7ff3f;
     }
 
@@ -105,10 +104,9 @@
     }
 
     .download {
-      background: var(--dark);
-      color: #ffffff;
-      border-radius: 28px;
-      padding: clamp(32px, 4vw, 48px);
+      background: transparent;
+      color: var(--ink);
+      padding: clamp(16px, 2vw, 24px) 0;
       text-align: center;
       display: flex;
       flex-direction: column;
@@ -133,14 +131,14 @@
       width: min(230px, 72vw);
       height: auto;
       margin-top: 22px;
-      filter: drop-shadow(0 18px 30px rgba(0, 0, 0, 0.35));
+      filter: drop-shadow(0 18px 30px rgba(0, 0, 0, 0.18));
     }
 
     .meta {
       margin: 16px 0 0;
       font-size: 0.82rem;
       line-height: 1.55;
-      color: #a4a49e;
+      color: var(--muted);
     }
 
     .button {
@@ -153,6 +151,7 @@
       padding: 17px 20px;
       border-radius: 999px;
       background: var(--volt);
+      border: 1.5px solid var(--ink);
       color: var(--ink);
       font-size: 1rem;
       font-weight: 750;
@@ -163,12 +162,12 @@
 
     .button:hover { background: #e6ff7a; transform: translateY(-1px); }
     .button:active { transform: translateY(0); }
-    .button:focus-visible { outline: 3px solid #ffffff; outline-offset: 4px; }
+    .button:focus-visible { outline: 3px solid var(--ink); outline-offset: 4px; }
 
     .fine {
       margin: 16px 0 0;
       font-size: 0.76rem;
-      color: #8d8d87;
+      color: var(--muted);
     }
 
     footer {
