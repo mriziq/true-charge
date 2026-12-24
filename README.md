@@ -28,7 +28,7 @@ True Charge is a design-capacity-relative estimate. It is **not** a runtime pred
 
 ## Features
 
-- Percentage and a crisp, native-style vector battery icon in the menu bar; the icon fill follows True Charge or System Charge, with yellow fill in Low Power Mode, red fill when critically low (≤10%), and a lightning bolt while charging.
+- Percentage and a crisp, native-style vector battery icon in the menu bar; the icon fill follows True Charge or System Charge, with yellow fill in Low Power Mode, red fill when critically low (≤10%), and a lightning bolt while plugged in.
 - When the battery itself reports 100% (fully charged), the battery outline turns green while the menu bar percentage keeps showing the true charge value (for example, `77%` on a degraded battery) and the text stays in the standard menu bar color.
 - Toggle macOS **Low Power Mode** directly from the dropdown menu (with an on/off checkmark); macOS asks for an administrator password once per change.
 - Native dropdown with power source, charging state, System Charge, Battery Health, True Charge, segmented capacity bar, Design/Maximum Capacity, Remaining Charge, Cycle Count, Temperature, and Condition.

@@ -81,9 +81,9 @@ enum BatteryPresentation {
         return charge <= criticallyLowThreshold
     }
 
-    static func isActivelyCharging(_ snapshot: BatterySnapshot?) -> Bool {
+    static func isPluggedIn(_ snapshot: BatterySnapshot?) -> Bool {
         guard let snapshot, snapshot.hasBattery else { return false }
-        return snapshot.isCharging && !snapshot.isFullyCharged
+        return snapshot.isExternalConnected
     }
 
     /// True when the battery itself is fully charged (system reports 100%),

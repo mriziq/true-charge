@@ -221,7 +221,7 @@ final class BatteryCalculatorTests: XCTestCase {
         XCTAssertEqual(reading.provenance, .unavailable)
         XCTAssertNil(reading.trueChargePercent)
         XCTAssertNil(BatteryCalculator.capacitySegments(for: reading))
-        XCTAssertFalse(BatteryPresentation.isActivelyCharging(s))
+        XCTAssertFalse(BatteryPresentation.isPluggedIn(s))
         XCTAssertEqual(BatteryPresentation.powerSourceText(s), "No Battery")
     }
 

@@ -79,23 +79,26 @@ final class BatteryPresentationTests: XCTestCase {
         let charging = BatterySnapshot(hasBattery: true, isCharging: true, isFullyCharged: false, isExternalConnected: true)
         XCTAssertEqual(BatteryPresentation.powerSourceText(charging), "Power Adapter")
         XCTAssertEqual(BatteryPresentation.chargingStateText(charging), "Charging")
-        XCTAssertTrue(BatteryPresentation.isActivelyCharging(charging))
+        XCTAssertTrue(BatteryPresentation.isPluggedIn(charging))
 
         let fully = BatterySnapshot(hasBattery: true, isCharging: true, isFullyCharged: true, isExternalConnected: true)
         XCTAssertEqual(BatteryPresentation.chargingStateText(fully), "Fully Charged")
-        XCTAssertFalse(BatteryPresentation.isActivelyCharging(fully), "Fully charged must not show charging appearance")
+        XCTAssertTrue(BatteryPresentation.isPluggedIn(fully), "Fully charged while plugged in must show the bolt")
 
         let notCharging = BatterySnapshot(hasBattery: true, isCharging: false, isFullyCharged: false, isExternalConnected: true)
         XCTAssertEqual(BatteryPresentation.chargingStateText(notCharging), "Not Charging")
-        XCTAssertFalse(BatteryPresentation.isActivelyCharging(notCharging))
+        XCTAssertTrue(BatteryPresentation.isPluggedIn(notCharging), "Plugged in but not charging must show the bolt")
 
         let onBattery = BatterySnapshot(hasBattery: true, isCharging: false, isExternalConnected: false)
         XCTAssertEqual(BatteryPresentation.powerSourceText(onBattery), "Battery")
         XCTAssertEqual(BatteryPresentation.chargingStateText(onBattery), "On Battery")
+        XCTAssertFalse(BatteryPresentation.isPluggedIn(onBattery))
 
         let none = BatterySnapshot(hasBattery: false)
         XCTAssertEqual(BatteryPresentation.powerSourceText(none), "No Battery")
         XCTAssertEqual(BatteryPresentation.chargingStateText(none), "Unavailable")
+        XCTAssertFalse(BatteryPresentation.isPluggedIn(none))
+        XCTAssertFalse(BatteryPresentation.isPluggedIn(nil))
         XCTAssertEqual(BatteryPresentation.powerSourceText(nil), "No Battery")
     }
 
