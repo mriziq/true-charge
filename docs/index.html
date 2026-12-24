@@ -209,12 +209,37 @@
       <img class="app-icon" src="app-icon.png" alt="True Charge app icon">
       <h2>True Charge</h2>
       <img class="popover" src="screenshots/menu-popover.png" alt="True Charge menu bar popover showing battery health, True Charge, and capacities">
-      <a class="button" href="https://github.com/mriziq/true-charge/releases/latest/download/TrueCharge-1.2.1.dmg">Download for Mac <span aria-hidden="true">↓</span></a>
-      <p class="meta">Version 1.2.1 · macOS 13+ · Universal</p>
+      <a class="button" id="download" href="https://github.com/mriziq/true-charge/releases/latest">Download for Mac <span aria-hidden="true">↓</span></a>
+      <p class="meta">Version <span id="version">latest</span> · macOS 13+ · Universal</p>
       <p class="fine">Free &amp; open source · MIT</p>
     </section>
   </main>
 
   <footer>Built for people with battery trust issues. <a href="https://github.com/mriziq/true-charge">Source on GitHub</a></footer>
+
+  <script>
+    (function () {
+      var button = document.getElementById('download');
+      var version = document.getElementById('version');
+      if (!button) return;
+
+      fetch('https://api.github.com/repos/mriziq/true-charge/releases/latest')
+        .then(function (res) { return res.ok ? res.json() : Promise.reject(res.status); })
+        .then(function (release) {
+          var dmg = (release.assets || []).find(function (asset) {
+            return /\.dmg$/i.test(asset.name);
+          });
+          if (dmg && dmg.browser_download_url) {
+            button.href = dmg.browser_download_url;
+          }
+          if (version && release.tag_name) {
+            version.textContent = String(release.tag_name).replace(/^v/, '');
+          }
+        })
+        .catch(function () {
+          /* Keep the release-page fallback link. */
+        });
+    })();
+  </script>
 </body>
 </html>
