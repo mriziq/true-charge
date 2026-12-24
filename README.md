@@ -20,6 +20,15 @@ For example, with a design capacity of 6,000 mAh, a current full-charge capacity
 
 True Charge is a design-capacity-relative estimate. It is **not** a runtime prediction, and it does **not** modify macOS's own state-of-charge measurement.
 
+## Features
+
+- Percentage and a crisp, native-style vector battery icon in the menu bar; the icon fill follows True Charge or System Charge, with yellow fill in Low Power Mode, red fill when critically low (≤10%), and a lightning bolt while charging.
+- When the battery itself reports 100% (fully charged), the battery outline turns green while the menu bar percentage keeps showing the true charge value (for example, `77%` on a degraded battery) and the text stays in the standard menu bar color.
+- Toggle macOS **Low Power Mode** directly from the dropdown menu (with an on/off checkmark); macOS asks for an administrator password once per change.
+- Native dropdown with power source, charging state, System Charge, Battery Health, True Charge, segmented capacity bar, Design/Maximum Capacity, Remaining Charge, Cycle Count, Temperature, and Condition.
+- App icon is a black-on-white smile glyph, shown in the Preferences header and README hero screenshot.
+- Preferences: display mode (True Charge or System Charge), Show percentage (optional icon-only mode), and opt-in Launch at login.
+
 ## Install
 
 ### Download the DMG
@@ -53,7 +62,7 @@ macOS does not allow an app to replace or remove the built-in battery item. True
 2. Go to **Control Center** (on macOS 26, **Control Center → Battery**; wording varies slightly between macOS releases).
 3. Set **Battery → Show in Menu Bar** to **Don't Show** / turn it off.
 
-True Charge never changes system preferences for you. Menu bar item ordering is controlled by macOS and can be rearranged with ⌘-drag.
+True Charge never changes system preferences except when you explicitly toggle **Low Power Mode** from its dropdown menu. Menu bar item ordering is controlled by macOS and can be rearranged with ⌘-drag.
 
 ## Usage
 
@@ -62,6 +71,7 @@ True Charge never changes system preferences for you. Menu bar item ordering is 
   - **Display mode** — True Charge (default) or System Charge. The menu bar percentage and icon fill both follow this selection.
   - **Show percentage in menu bar** — enabled by default; turn it off for icon-only mode.
   - **Launch at login** — opt-in via `ServiceManagement` (`SMAppService.mainApp`); approval may be requested in System Settings → General → Login Items on first enable.
+- `Low Power Mode` toggles macOS Low Power Mode on or off (`pmset -a lowpowermode 0|1`); macOS prompts for an administrator password once per change.
 - `Battery Settings…` opens the macOS Battery settings pane in System Settings.
 - Preferences are stored in `UserDefaults` under the app's bundle identifier.
 - `Quit True Charge` terminates the app.

@@ -86,6 +86,17 @@ enum BatteryPresentation {
         return snapshot.isCharging && !snapshot.isFullyCharged
     }
 
+    /// True when the battery itself is fully charged (system reports 100%),
+    /// independent of the displayed True Charge percentage.
+    static func isAtFullCharge(_ snapshot: BatterySnapshot?) -> Bool {
+        guard let snapshot, snapshot.hasBattery else { return false }
+        if snapshot.isFullyCharged { return true }
+        guard let system = BatteryCalculator.validatedSystemCharge(snapshot.systemChargePercent) else {
+            return false
+        }
+        return system >= 100.0
+    }
+
     static func powerSourceText(_ snapshot: BatterySnapshot?) -> String {
         guard let snapshot, snapshot.hasBattery else { return "No Battery" }
         return snapshot.isExternalConnected ? "Power Adapter" : "Battery"

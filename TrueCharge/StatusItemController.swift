@@ -73,12 +73,14 @@ final class StatusItemController: NSObject {
         let isLowPowerMode = snapshot?.isLowPowerMode ?? false
         let isCharging = BatteryPresentation.isActivelyCharging(snapshot)
         let isCritical = BatteryPresentation.isCriticallyLow(systemCharge: reading?.systemChargePercent)
+        let isFullyCharged = BatteryPresentation.isAtFullCharge(snapshot)
 
         let image = BatteryIconRenderer.icon(
             chargeFraction: resolved.clampedPercent.map { $0 / 100.0 },
             isCharging: isCharging,
             lowPowerMode: isLowPowerMode,
             criticallyLow: isCritical,
+            isFullyCharged: isFullyCharged,
             appearance: button.effectiveAppearance
         )
         image.size = BatteryIconRenderer.iconSize

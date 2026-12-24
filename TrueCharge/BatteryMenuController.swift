@@ -29,7 +29,9 @@ final class BatteryMenuController: NSObject, NSMenuDelegate {
     private var capacityBarItem: NSMenuItem?
     private var staleItem: NSMenuItem?
     private var staleSeparator: NSMenuItem?
+    private var lowPowerModeItem: NSMenuItem?
     private var telemetryItems: [NSMenuItem] = []
+    private var isTogglingLowPowerMode = false
 
     init(
         preferences: Preferences,
@@ -79,6 +81,15 @@ final class BatteryMenuController: NSObject, NSMenuDelegate {
         self.staleItem = staleItem
 
         menu.addItem(.separator())
+
+        let lowPowerModeItem = NSMenuItem(
+            title: "Low Power Mode",
+            action: #selector(toggleLowPowerMode),
+            keyEquivalent: ""
+        )
+        lowPowerModeItem.target = self
+        menu.addItem(lowPowerModeItem)
+        self.lowPowerModeItem = lowPowerModeItem
 
         let settingsItem = NSMenuItem(title: "Battery Settings…", action: #selector(openBatterySettings), keyEquivalent: "")
         settingsItem.target = self
@@ -167,6 +178,10 @@ final class BatteryMenuController: NSObject, NSMenuDelegate {
             item.view?.alphaValue = hasBattery ? 1.0 : 0.45
         }
 
+        let isLowPowerMode = snapshot?.isLowPowerMode ?? false
+        lowPowerModeItem?.state = isLowPowerMode ? .on : .off
+        lowPowerModeItem?.isEnabled = hasBattery && !isTogglingLowPowerMode
+
         let isStale = reading?.isStale == true
         if isStale, let timestamp = reading?.snapshot.timestamp {
             let formatter = DateFormatter()
@@ -179,6 +194,29 @@ final class BatteryMenuController: NSObject, NSMenuDelegate {
     }
 
     // MARK: - Actions
+
+    @objc private func toggleLowPowerMode() {
+        guard !isTogglingLowPowerMode else { return }
+        let current = latestReading?.snapshot.isLowPowerMode ?? false
+        let target = !current
+        isTogglingLowPowerMode = true
+        lowPowerModeItem?.isEnabled = false
+
+        LowPowerModeController.setLowPowerMode(enabled: target) { [weak self] result in
+            guard let self else { return }
+            self.isTogglingLowPowerMode = false
+            self.onRefreshRequested()
+            self.updateContent()
+            if case .failure(let error) = result {
+                let alert = NSAlert()
+                alert.alertStyle = .warning
+                alert.messageText = "Unable to change Low Power Mode"
+                alert.informativeText = error.localizedDescription
+                alert.addButton(withTitle: "OK")
+                alert.runModal()
+            }
+        }
+    }
 
     @objc private func openBatterySettings() {
         let candidates = [

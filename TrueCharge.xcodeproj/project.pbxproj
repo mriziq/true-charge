@@ -19,6 +19,7 @@
 		C0000000000000000000000A /* Preferences.swift in Sources */ = {isa = PBXBuildFile; fileRef = B0000000000000000000000A /* Preferences.swift */; };
 		C0000000000000000000000B /* PreferencesView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B0000000000000000000000B /* PreferencesView.swift */; };
 		C0000000000000000000000C /* BatteryPresentation.swift in Sources */ = {isa = PBXBuildFile; fileRef = B0000000000000000000000C /* BatteryPresentation.swift */; };
+		C0000000000000000000000F /* LowPowerModeController.swift in Sources */ = {isa = PBXBuildFile; fileRef = B0000000000000000000000F /* LowPowerModeController.swift */; };
 		C0000000000000000000000E /* AppIcon.icns in Resources */ = {isa = PBXBuildFile; fileRef = B0000000000000000000000E /* AppIcon.icns */; };
 		C00000000000000000000011 /* BatteryCalculatorTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = B00000000000000000000011 /* BatteryCalculatorTests.swift */; };
 		C00000000000000000000012 /* BatteryProviderTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = B00000000000000000000012 /* BatteryProviderTests.swift */; };
@@ -48,6 +49,7 @@
 		B0000000000000000000000A /* Preferences.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Preferences.swift; sourceTree = "<group>"; };
 		B0000000000000000000000B /* PreferencesView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PreferencesView.swift; sourceTree = "<group>"; };
 		B0000000000000000000000C /* BatteryPresentation.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BatteryPresentation.swift; sourceTree = "<group>"; };
+		B0000000000000000000000F /* LowPowerModeController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LowPowerModeController.swift; sourceTree = "<group>"; };
 		B0000000000000000000000D /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
 		B0000000000000000000000E /* AppIcon.icns */ = {isa = PBXFileReference; lastKnownFileType = image.icns; path = AppIcon.icns; sourceTree = "<group>"; };
 		B00000000000000000000010 /* TrueCharge.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = TrueCharge.app; sourceTree = BUILT_PRODUCTS_DIR; };
@@ -108,6 +110,7 @@
 				B0000000000000000000000A /* Preferences.swift */,
 				B0000000000000000000000B /* PreferencesView.swift */,
 				B0000000000000000000000C /* BatteryPresentation.swift */,
+				B0000000000000000000000F /* LowPowerModeController.swift */,
 				B0000000000000000000000E /* AppIcon.icns */,
 				B0000000000000000000000D /* Info.plist */,
 			);
@@ -235,6 +238,7 @@
 				C0000000000000000000000A /* Preferences.swift in Sources */,
 				C0000000000000000000000B /* PreferencesView.swift in Sources */,
 				C0000000000000000000000C /* BatteryPresentation.swift in Sources */,
+				C0000000000000000000000F /* LowPowerModeController.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -325,7 +329,7 @@
 					"$(inherited)",
 					"@executable_path/../Frameworks",
 				);
-				MARKETING_VERSION = 1.1.1;
+				MARKETING_VERSION = 1.2.0;
 				PRODUCT_BUNDLE_IDENTIFIER = com.mriziq.TrueCharge;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SWIFT_EMIT_LOC_STRINGS = NO;
@@ -347,7 +351,7 @@
 					"$(inherited)",
 					"@executable_path/../Frameworks",
 				);
-				MARKETING_VERSION = 1.1.1;
+				MARKETING_VERSION = 1.2.0;
 				PRODUCT_BUNDLE_IDENTIFIER = com.mriziq.TrueCharge;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SWIFT_EMIT_LOC_STRINGS = NO;
@@ -369,7 +373,7 @@
 					"@executable_path/../Frameworks",
 					"@loader_path/../Frameworks",
 				);
-				MARKETING_VERSION = 1.1.1;
+				MARKETING_VERSION = 1.2.0;
 				PRODUCT_BUNDLE_IDENTIFIER = com.mriziq.TrueChargeTests;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SWIFT_EMIT_LOC_STRINGS = NO;
@@ -392,7 +396,7 @@
 					"@executable_path/../Frameworks",
 					"@loader_path/../Frameworks",
 				);
-				MARKETING_VERSION = 1.1.1;
+				MARKETING_VERSION = 1.2.0;
 				PRODUCT_BUNDLE_IDENTIFIER = com.mriziq.TrueChargeTests;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SWIFT_EMIT_LOC_STRINGS = NO;

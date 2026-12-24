@@ -9,12 +9,14 @@ enum BatteryIconRenderer {
     ///   - isCharging: Draws a lightning bolt overlay.
     ///   - lowPowerMode: Uses the system yellow fill.
     ///   - criticallyLow: Uses the system red fill (takes precedence over Low Power Mode).
+    ///   - isFullyCharged: Outlines the battery in system green while keeping the fill and percentage unaffected.
     ///   - appearance: Appearance used to resolve concrete colors for colored states.
     static func icon(
         chargeFraction: Double?,
         isCharging: Bool,
         lowPowerMode: Bool,
         criticallyLow: Bool,
+        isFullyCharged: Bool = false,
         appearance: NSAppearance
     ) -> NSImage {
         let fraction: Double = {
@@ -22,16 +24,22 @@ enum BatteryIconRenderer {
             return min(1.0, max(0.0, chargeFraction))
         }()
 
-        let needsColor = lowPowerMode || criticallyLow
+        let needsColor = lowPowerMode || criticallyLow || isFullyCharged
         let accent: NSColor = criticallyLow ? .systemRed : .systemYellow
 
         let image = NSImage(size: iconSize, flipped: false) { rect in
             var ink = NSColor.black
             var fill = NSColor.black
+            var outline = NSColor.black
             if needsColor {
                 appearance.performAsCurrentDrawingAppearance {
                     ink = NSColor.labelColor.usingColorSpace(.sRGB) ?? .black
-                    fill = accent.usingColorSpace(.sRGB) ?? accent
+                    fill = (lowPowerMode || criticallyLow)
+                        ? (accent.usingColorSpace(.sRGB) ?? accent)
+                        : ink
+                    outline = isFullyCharged
+                        ? (NSColor.systemGreen.usingColorSpace(.sRGB) ?? .systemGreen)
+                        : ink
                 }
             }
             drawBattery(
@@ -40,6 +48,7 @@ enum BatteryIconRenderer {
                 isCharging: isCharging,
                 ink: ink,
                 fill: fill,
+                outline: outline,
                 holePunchBolt: !needsColor
             )
             return true
@@ -56,6 +65,7 @@ enum BatteryIconRenderer {
         isCharging: Bool,
         ink: NSColor,
         fill: NSColor,
+        outline: NSColor,
         holePunchBolt: Bool
     ) {
         // Normalize to the 25 x 13 design canvas.
@@ -96,10 +106,10 @@ enum BatteryIconRenderer {
         let boltPath = makeBoltPath(center: NSPoint(x: bodyRect.midX, y: bodyRect.midY), transform: transform)
 
         // Outline and terminal.
-        ink.setStroke()
+        outline.setStroke()
         bodyPath.lineWidth = 1.15 * scaleX
         bodyPath.stroke()
-        ink.setFill()
+        outline.setFill()
         nubPath.fill()
 
         if !isCharging {

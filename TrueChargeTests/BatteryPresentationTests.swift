@@ -109,6 +109,19 @@ final class BatteryPresentationTests: XCTestCase {
         XCTAssertFalse(BatteryPresentation.isCriticallyLow(systemCharge: 101))
     }
 
+    func testIsAtFullChargeUsesSystemStateNotTrueCharge() {
+        let degradedFull = reading(design: 6000, max: 5040, current: 4620, system: 100, fullyCharged: true, external: true)
+        XCTAssertEqual(degradedFull.trueChargePercent ?? 0, 77.0, accuracy: 0.1)
+        XCTAssertTrue(BatteryPresentation.isAtFullCharge(degradedFull.snapshot))
+
+        let systemFull = BatterySnapshot(hasBattery: true, isFullyCharged: false, systemChargePercent: 100)
+        XCTAssertTrue(BatteryPresentation.isAtFullCharge(systemFull))
+
+        XCTAssertFalse(BatteryPresentation.isAtFullCharge(reading(system: 99).snapshot))
+        XCTAssertFalse(BatteryPresentation.isAtFullCharge(BatterySnapshot(hasBattery: false, systemChargePercent: 100)))
+        XCTAssertFalse(BatteryPresentation.isAtFullCharge(nil))
+    }
+
     // MARK: - Header and accessibility labels
 
     func testHeaderValueShowsAboveDesignAndFallbackAnnotations() {
@@ -206,6 +219,34 @@ final class BatteryPresentationTests: XCTestCase {
         )
         XCTAssertTrue(charging.isTemplate)
         XCTAssertEqual(charging.size, BatteryIconRenderer.iconSize)
+    }
+
+    func testFullyChargedIconIsGreenOutlinedNonTemplate() {
+        let fullyCharged = BatteryIconRenderer.icon(
+            chargeFraction: 0.77,
+            isCharging: false,
+            lowPowerMode: false,
+            criticallyLow: false,
+            isFullyCharged: true,
+            appearance: NSAppearance(named: .aqua)!
+        )
+        XCTAssertFalse(fullyCharged.isTemplate, "Green outline requires a non-template colored image")
+        XCTAssertEqual(fullyCharged.size, BatteryIconRenderer.iconSize)
+    }
+
+    // MARK: - Low Power Mode controller
+
+    func testLowPowerModeCommands() {
+        XCTAssertEqual(LowPowerModeController.pmsetArguments(enabled: true), ["-a", "lowpowermode", "1"])
+        XCTAssertEqual(LowPowerModeController.pmsetArguments(enabled: false), ["-a", "lowpowermode", "0"])
+        XCTAssertEqual(
+            LowPowerModeController.shellCommand(enabled: true),
+            "/usr/bin/pmset -a lowpowermode 1"
+        )
+        XCTAssertEqual(
+            LowPowerModeController.appleScript(enabled: false),
+            "do shell script \"/usr/bin/pmset -a lowpowermode 0\" with administrator privileges"
+        )
     }
 
     // MARK: - Preferences
