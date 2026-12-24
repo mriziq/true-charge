@@ -1,7 +1,13 @@
-# True Charge
+<p align="center">
+  <img src="docs/app-icon.png" alt="True Charge app icon" width="128" height="128">
+</p>
 
-[![Latest release](https://img.shields.io/github/v/release/mriziq/true-charge)](https://github.com/mriziq/true-charge/releases/latest)
-[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+<h1 align="center">True Charge</h1>
+
+<p align="center">
+  <a href="https://github.com/mriziq/true-charge/releases/latest"><img src="https://img.shields.io/github/v/release/mriziq/true-charge" alt="Latest release"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue.svg" alt="License: MIT"></a>
+</p>
 
 <p align="center">
   <img src="docs/screenshots/hero.png" alt="True Charge dropdown open in the macOS menu bar on a clean desktop" width="900">
